@@ -1,0 +1,4 @@
+.ai-agent-looper/
+.vscode/
+node_modules/
+dist/
