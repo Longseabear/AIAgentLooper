@@ -1,0 +1,154 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  padding: 0;
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background:
+    radial-gradient(circle at top left, rgba(255, 172, 95, 0.22), transparent 36%),
+    radial-gradient(circle at top right, rgba(99, 160, 255, 0.18), transparent 30%),
+    var(--vscode-sideBar-background);
+  color: var(--vscode-foreground);
+}
+
+.shell {
+  padding: 14px;
+  display: grid;
+  gap: 12px;
+}
+
+.hero,
+.card {
+  border: 1px solid color-mix(in srgb, var(--vscode-editorWidget-border) 70%, transparent);
+  background: color-mix(in srgb, var(--vscode-editor-background) 86%, transparent);
+  border-radius: 16px;
+  padding: 14px;
+  backdrop-filter: blur(6px);
+}
+
+.hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.hero h1,
+.card h2 {
+  margin: 0;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--vscode-descriptionForeground);
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.badge.live {
+  background: rgba(32, 145, 88, 0.18);
+  color: #59d99d;
+}
+
+.badge.idle {
+  background: rgba(153, 153, 153, 0.18);
+  color: var(--vscode-descriptionForeground);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.stats div {
+  padding: 10px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--vscode-editorHoverWidget-background) 82%, transparent);
+}
+
+.stats span {
+  display: block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--vscode-descriptionForeground);
+}
+
+.stats strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 22px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+button {
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff8d4d, #ff5d53);
+  color: white;
+  font-weight: 700;
+}
+
+button:hover {
+  filter: brightness(1.05);
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.feed {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow: auto;
+}
+
+.entry {
+  border-left: 3px solid rgba(255, 141, 77, 0.55);
+  padding-left: 10px;
+}
+
+.entry.stderr,
+.entry.error {
+  border-left-color: rgba(255, 93, 83, 0.8);
+}
+
+.meta {
+  font-size: 11px;
+  color: var(--vscode-descriptionForeground);
+}
+
+.text {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.muted {
+  color: var(--vscode-descriptionForeground);
+}
+
+.error {
+  color: #ff7f76;
+  font-weight: 700;
+}

@@ -1,0 +1,105 @@
+{
+  "name": "ai-agent-looper",
+  "displayName": "AI Agent Looper",
+  "description": "Run queued AI agent jobs from a VS Code workspace with looper controls.",
+  "version": "0.0.1",
+  "publisher": "longseabear",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onView:aiAgentLooper.sidebar",
+    "onCommand:aiAgentLooper.refresh",
+    "onCommand:aiAgentLooper.selectQueueFolder",
+    "onCommand:aiAgentLooper.startLoop",
+    "onCommand:aiAgentLooper.stopLoop",
+    "onCommand:aiAgentLooper.runNextJob"
+  ],
+  "main": "./src/extension.js",
+  "icon": "media/loop-view.svg",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "aiAgentLooper",
+          "title": "AI Looper",
+          "icon": "media/loop-view.svg"
+        }
+      ]
+    },
+    "views": {
+      "aiAgentLooper": [
+        {
+          "id": "aiAgentLooper.sidebar",
+          "name": "Queue Runner"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "aiAgentLooper.refresh",
+        "title": "AI Agent Looper: Refresh"
+      },
+      {
+        "command": "aiAgentLooper.selectQueueFolder",
+        "title": "AI Agent Looper: Select Work Queue Folder"
+      },
+      {
+        "command": "aiAgentLooper.startLoop",
+        "title": "AI Agent Looper: Start Loop"
+      },
+      {
+        "command": "aiAgentLooper.stopLoop",
+        "title": "AI Agent Looper: Stop Loop"
+      },
+      {
+        "command": "aiAgentLooper.runNextJob",
+        "title": "AI Agent Looper: Run Next Job"
+      }
+    ],
+    "configuration": {
+      "title": "AI Agent Looper",
+      "properties": {
+        "aiAgentLooper.workQueueFolder": {
+          "type": "string",
+          "default": ".ai-agent-looper/queue",
+          "description": "Queue folder path. Relative paths resolve from the active workspace."
+        },
+        "aiAgentLooper.agentCliPath": {
+          "type": "string",
+          "default": "codex",
+          "description": "CLI executable used to process queued jobs."
+        },
+        "aiAgentLooper.agentArgsTemplate": {
+          "type": "array",
+          "default": [
+            "run",
+            "--input",
+            "${jobPromptFile}"
+          ],
+          "items": {
+            "type": "string"
+          },
+          "description": "Argument template. Tokens: ${workspaceFolder}, ${jobPromptFile}, ${jobFile}, ${jobId}, ${jobTitle}."
+        },
+        "aiAgentLooper.loopIntervalSeconds": {
+          "type": "number",
+          "default": 300,
+          "minimum": 10,
+          "description": "Seconds between queue checks."
+        },
+        "aiAgentLooper.autoCommitAfterJob": {
+          "type": "boolean",
+          "default": false,
+          "description": "If enabled, auto-commit workspace changes after a successful job when the git tree started clean."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "lint": "node -e \"console.log('No linter configured yet.')\""
+  }
+}
